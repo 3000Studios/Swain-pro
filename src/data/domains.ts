@@ -7,11 +7,18 @@ export interface Domain {
   tech?: string[]
   icon: string
   screenshot?: string
+  /** Google Play listing: the card shows a Get it on Google Play badge. */
+  play?: string
+  /** The domain forwards to the Play listing, so the card links there instead of the site. */
+  playOnly?: boolean
 }
 
-// Reconciled 2026-11-16 against the fresh domain inventory (34 live sites, verified 2026-11-16).
-// Screenshots are fresh captures from 2026-11-16, optimized to WebP. 3000studios.shop is live
-// (Shopify /password by design) but has no screenshot — headless capture timed out; no image is faked.
+export const AEROPOCALYPSE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.studios3000.thunderdome'
+
+// Re-checked 2026-11-24: every site below was opened live in a browser and re-screenshotted
+// (1200x750 WebP in /public/images/sites). Sites that no longer load are removed, not faked.
+export const FLEET_CAPTURED = 'November 24, 2026'
+
 export const domains: Domain[] = [
   {
     name: 'Swain.pro',
@@ -29,6 +36,7 @@ export const domains: Domain[] = [
     category: 'Commerce',
     status: 'live',
     icon: '🛒',
+    screenshot: '/images/sites/3000studios.shop.webp',
   },
   {
     name: '3000studios.site',
@@ -60,11 +68,12 @@ export const domains: Domain[] = [
   {
     name: 'Aeropocalypse.online',
     url: 'https://aeropocalypse.online',
-    description: 'Aeropocalypse: Online — game site (3000 Studios).',
+    description: 'Aeropocalypse: Online — the official game site. Free on Google Play.',
     category: 'Gaming',
     status: 'live',
     icon: '🎮',
     screenshot: '/images/sites/aeropocalypse.online.webp',
+    play: AEROPOCALYPSE_PLAY_URL,
   },
   {
     name: 'BoughtItOnline.com',
@@ -83,24 +92,6 @@ export const domains: Domain[] = [
     status: 'live',
     icon: '🛒',
     screenshot: '/images/sites/calistique.xyz.webp',
-  },
-  {
-    name: 'CampDream.store',
-    url: 'https://campdream.store',
-    description: 'Camp Dream Store.',
-    category: 'Commerce',
-    status: 'live',
-    icon: '🛒',
-    screenshot: '/images/sites/campdream.store.webp',
-  },
-  {
-    name: 'CampDreamGA.com',
-    url: 'https://campdreamga.com',
-    description: 'Camp Dream — overnight summer camp in Hampton, Georgia.',
-    category: 'Community',
-    status: 'live',
-    icon: '🏕️',
-    screenshot: '/images/sites/campdreamga.com.webp',
   },
   {
     name: 'CobbContractors.com',
@@ -267,29 +258,35 @@ export const domains: Domain[] = [
   {
     name: 'Thunderdome.store',
     url: 'https://thunderdome.store',
-    description: 'THUNDERDOME — official site (3000 Studios).',
+    description: 'Thunderdome is now Aeropocalypse: Online. Free on Google Play with 25 stages, party co-op and 1v1 duels.',
     category: 'Gaming',
     status: 'live',
     icon: '🎮',
     screenshot: '/images/sites/thunderdome.store.webp',
+    play: AEROPOCALYPSE_PLAY_URL,
+    playOnly: true,
   },
   {
     name: 'Thunderdome.team',
     url: 'https://thunderdome.team',
-    description: 'Thunderdome: AeroStrike — 3000 Studios game app.',
+    description: 'Thunderdome is now Aeropocalypse: Online. Download it free on Google Play.',
     category: 'Gaming',
     status: 'live',
     icon: '🎮',
     screenshot: '/images/sites/thunderdome.team.webp',
+    play: AEROPOCALYPSE_PLAY_URL,
+    playOnly: true,
   },
   {
     name: 'Thunderdome.zone',
     url: 'https://thunderdome.zone',
-    description: 'Thunderdome: AeroStrike — 3000 Studios game app.',
+    description: 'Thunderdome is now Aeropocalypse: Online. Download it free on Google Play.',
     category: 'Gaming',
     status: 'live',
     icon: '🎮',
     screenshot: '/images/sites/thunderdome.zone.webp',
+    play: AEROPOCALYPSE_PLAY_URL,
+    playOnly: true,
   },
   {
     name: 'TMACK48.com',
